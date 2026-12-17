@@ -1,0 +1,834 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "costco.CategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/costco.Category"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "query": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "costco.Category": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "costco.Product": {
+      "properties": {
+        "buyable": {
+          "description": "Whether Costco marks the product as eligible for purchase.",
+          "type": "boolean"
+        },
+        "description": {
+          "description": "Long-form product description from Costco, which for some products is mostly legal notices.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Costco product id.",
+          "type": "string"
+        },
+        "image_url": {
+          "description": "URL of the main product image.",
+          "type": "string"
+        },
+        "list_price": {
+          "description": "List price of the product as listed by Costco.",
+          "type": "number"
+        },
+        "manufacturer": {
+          "description": "Name of the product's manufacturer.",
+          "type": "string"
+        },
+        "membership_required": {
+          "description": "Whether buying the product online requires a Costco membership.",
+          "type": "boolean"
+        },
+        "price": {
+          "description": "Current selling price of the product as listed by Costco.",
+          "type": "number"
+        },
+        "rating": {
+          "description": "Average customer rating of the product.",
+          "type": "number"
+        },
+        "rating_count": {
+          "description": "Number of customer ratings the product has received.",
+          "type": "integer"
+        },
+        "title": {
+          "description": "Product title as shown on Costco.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "costco.ProductAvailability": {
+      "properties": {
+        "availability": {
+          "description": "Stock status for the delivery destination, such as `INSTOCK`.",
+          "type": "string"
+        },
+        "available_for_sale": {
+          "description": "Whether the product can be sold for delivery to the destination.",
+          "type": "boolean"
+        },
+        "estimated_delivery_date": {
+          "description": "Estimated delivery date, as local date and time in ISO 8601 without a timezone offset.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "fulfilled_by": {
+          "description": "Name of the party that fulfills the order, such as `LG`.",
+          "type": "string"
+        },
+        "product_id": {
+          "description": "Costco product id that was requested.",
+          "type": "string"
+        },
+        "supplier_available_date": {
+          "description": "Date the supplier has the product available, as local date and time in ISO 8601 without a timezone offset.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "costco.ProductReviewsResponse": {
+      "properties": {
+        "average_rating": {
+          "description": "Average rating of the reviews returned in this response.",
+          "type": "number"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "product_id": {
+          "description": "Costco product id that was requested.",
+          "type": "string"
+        },
+        "reviews": {
+          "description": "Customer reviews of the product on this page.",
+          "items": {
+            "$ref": "#/definitions/costco.Review"
+          },
+          "type": "array"
+        },
+        "total_count": {
+          "description": "Total number of reviews available for the product.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "costco.ProductSummary": {
+      "properties": {
+        "brand": {
+          "type": "string"
+        },
+        "categories": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "rating_count": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "costco.Review": {
+      "properties": {
+        "author": {
+          "description": "Display name of the reviewer.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "id": {
+          "description": "Costco review id.",
+          "type": "string"
+        },
+        "rating": {
+          "description": "Star rating the reviewer gave.",
+          "type": "integer"
+        },
+        "recommended": {
+          "description": "Whether the reviewer recommends the product.",
+          "type": "boolean"
+        },
+        "submitted_at": {
+          "description": "Time the review was submitted, in ISO 8601 format.",
+          "type": "string"
+        },
+        "text": {
+          "description": "Full text of the review.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Review headline written by the reviewer.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "costco.SearchResponse": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "is_partial": {
+          "description": "IsPartial is true when a fallback source cannot reproduce the complete\nCostco search result set.",
+          "type": "boolean"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/costco.ProductSummary"
+          },
+          "type": "array"
+        },
+        "query": {
+          "type": "string"
+        },
+        "source": {
+          "description": "Source is omitted for complete GDX search results. product_sitemap\nidentifies a degraded query-only fallback whose ordering and count are\nbased on product URL slugs rather than Costco's search index.",
+          "enum": [
+            "product_sitemap"
+          ],
+          "type": "string"
+        },
+        "total_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "costco.Warehouse": {
+      "properties": {
+        "address_line1": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "distance_miles": {
+          "type": "number"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "postal_code": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "costco.WarehousesResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field,\nmirroring the upstream object shape. Nothing the upstream sent is dropped.",
+          "type": "object"
+        },
+        "warehouses": {
+          "items": {
+            "$ref": "#/definitions/costco.Warehouse"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "costco.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/costco.CategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "costco.productAvailabilityResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/costco.ProductAvailability"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "costco.productResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/costco.Product"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "costco.productReviewsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/costco.ProductReviewsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "costco.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/costco.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "costco.warehousesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/costco.WarehousesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/costco/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Costco category slugs and product counts relevant to an optional search term, each slug usable directly with GET /costco/search's category filter. Public data sourced from Costco's own search backend.",
+        "operationId": "costco-categories",
+        "parameters": [
+          {
+            "description": "Search text to scope the returned categories to, e.g. \\",
+            "in": "query",
+            "name": "query",
+            "type": "string",
+            "x-example": "refrigerator"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/costco.categoriesResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Costco category facets",
+        "tags": [
+          "costco"
+        ]
+      }
+    },
+    "/costco/product/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Costco product's detail: title, description, manufacturer, image, price, stock status, and rating. Public data sourced from Costco's own product backend.",
+        "operationId": "costco-product",
+        "parameters": [
+          {
+            "description": "Costco product id, e.g. from a search result's id field or a product page URL's \\",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "4000103922"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/costco.productResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Costco product's detail",
+        "tags": [
+          "costco"
+        ]
+      }
+    },
+    "/costco/product/{id}/availability": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Costco product's stock and estimated-delivery status for a delivery destination. Public data sourced from Costco's own fulfillment backend.",
+        "operationId": "costco-product-availability",
+        "parameters": [
+          {
+            "description": "Costco product id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "1942114"
+          },
+          {
+            "description": "US destination ZIP code",
+            "in": "query",
+            "name": "postal_code",
+            "required": true,
+            "type": "string",
+            "x-example": "98101"
+          },
+          {
+            "description": "US destination two-letter state code",
+            "in": "query",
+            "name": "state",
+            "required": true,
+            "type": "string",
+            "x-example": "WA"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/costco.productAvailabilityResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Costco product's delivery estimate",
+        "tags": [
+          "costco"
+        ]
+      }
+    },
+    "/costco/product/{id}/reviews": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a page of a Costco product's reviews: title, text, rating, author, and recommendation for each. Public data sourced from Costco's own review platform.",
+        "operationId": "costco-product-reviews",
+        "parameters": [
+          {
+            "description": "Costco product id, e.g. from a search result's id field",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "4000354684"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/costco.productReviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Costco product's reviews",
+        "tags": [
+          "costco"
+        ]
+      }
+    },
+    "/costco/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns public Costco products matching a text query and/or a category slug: title, brand, model, image, and rating for each result. GDX is primary; if GDX is blocked, query-only searches may return explicitly partial product-sitemap results.",
+        "operationId": "costco-search",
+        "parameters": [
+          {
+            "description": "Search text",
+            "in": "query",
+            "name": "query",
+            "type": "string",
+            "x-example": "refrigerator"
+          },
+          {
+            "description": "Costco category slug, e.g. the last path segment of a category page URL",
+            "in": "query",
+            "name": "category",
+            "type": "string",
+            "x-example": "refrigerators"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/costco.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Costco products",
+        "tags": [
+          "costco"
+        ]
+      }
+    },
+    "/costco/warehouses": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Costco warehouses near a latitude/longitude, sorted by distance: name, address, and distance for each. Public data sourced from Costco's own warehouse locator backend.",
+        "operationId": "costco-warehouses",
+        "parameters": [
+          {
+            "description": "Latitude",
+            "in": "query",
+            "name": "latitude",
+            "required": true,
+            "type": "number",
+            "x-example": 47.565
+          },
+          {
+            "description": "Longitude",
+            "in": "query",
+            "name": "longitude",
+            "required": true,
+            "type": "number",
+            "x-example": -122.329
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/costco.warehousesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Find nearby Costco warehouses",
+        "tags": [
+          "costco"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "costco"
+    }
+  ]
+}

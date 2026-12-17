@@ -1,0 +1,250 @@
+{
+  "platform": "costco",
+  "operationCount": 6,
+  "operationIds": [
+    "costco-categories",
+    "costco-product",
+    "costco-product-availability",
+    "costco-product-reviews",
+    "costco-search",
+    "costco-warehouses"
+  ],
+  "methods": {
+    "categories": "costco-categories",
+    "product": "costco-product",
+    "product_availability": "costco-product-availability",
+    "product_reviews": "costco-product-reviews",
+    "search": "costco-search",
+    "warehouses": "costco-warehouses"
+  },
+  "operations": {
+    "costco-categories": {
+      "id": "costco-categories",
+      "method": "GET",
+      "path": "/costco/categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search text to scope the returned categories to, e.g. \\",
+          "in": "query",
+          "name": "query",
+          "type": "string",
+          "x-example": "refrigerator"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "costco-product": {
+      "id": "costco-product",
+      "method": "GET",
+      "path": "/costco/product/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Costco product id, e.g. from a search result's id field or a product page URL's \\",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "4000103922"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "costco-product-availability": {
+      "id": "costco-product-availability",
+      "method": "GET",
+      "path": "/costco/product/{id}/availability",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "postal_code",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Costco product id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "1942114"
+        },
+        {
+          "description": "US destination ZIP code",
+          "in": "query",
+          "name": "postal_code",
+          "required": true,
+          "type": "string",
+          "x-example": "98101"
+        },
+        {
+          "description": "US destination two-letter state code",
+          "in": "query",
+          "name": "state",
+          "required": true,
+          "type": "string",
+          "x-example": "WA"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "costco-product-reviews": {
+      "id": "costco-product-reviews",
+      "method": "GET",
+      "path": "/costco/product/{id}/reviews",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Costco product id, e.g. from a search result's id field",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "4000354684"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "costco-search": {
+      "id": "costco-search",
+      "method": "GET",
+      "path": "/costco/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search text",
+          "in": "query",
+          "name": "query",
+          "type": "string",
+          "x-example": "refrigerator"
+        },
+        {
+          "description": "Costco category slug, e.g. the last path segment of a category page URL",
+          "in": "query",
+          "name": "category",
+          "type": "string",
+          "x-example": "refrigerators"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "costco-warehouses": {
+      "id": "costco-warehouses",
+      "method": "GET",
+      "path": "/costco/warehouses",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "latitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "longitude",
+          "in": "query",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Latitude",
+          "in": "query",
+          "name": "latitude",
+          "required": true,
+          "type": "number",
+          "x-example": 47.565
+        },
+        {
+          "description": "Longitude",
+          "in": "query",
+          "name": "longitude",
+          "required": true,
+          "type": "number",
+          "x-example": -122.329
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
